@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h3 class="card-title fw-bold mb-4">Formulario de Notas</h3>
+            
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nota 1:</label>
+                    <input type="number" class="form-control" name="nota1" min="10" max="70" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nota 2:</label>
+                    <input type="number" class="form-control" name="nota2" min="10" max="70" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nota 3:</label>
+                    <input type="number" class="form-control" name="nota3" min="10" max="70" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Asistencia (%):</label>
+                    <input type="number" class="form-control" name="asistencia" min="0" max="100" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Enviar</button>
+            </form>
+
+            {% if promedio is not none %}
+                <div class="mt-4">
+                    <p class="mb-1">{{ promedio }}</p>
+                    <p class="mb-0">{{ estado }}</p>
+                </div>
+            {% endif %}
+            
+            <div class="mt-3 text-center">
+                <a href="/" class="text-decoration-none">Volver al menú</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
